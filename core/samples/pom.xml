@@ -671,12 +671,12 @@
               <cargo.tomcat9x.java.home>${cargo.java.home.1_8}</cargo.tomcat9x.java.home>
 
               <cargo.tomcat10x.url>
-                https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/10.1.62/tomcat-10.1.62.zip
+                https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/10.1.63/tomcat-10.1.63.zip
               </cargo.tomcat10x.url>
               <cargo.tomcat10x.java.home>${cargo.java.home.1_11}</cargo.tomcat10x.java.home>
 
               <cargo.tomcat11x.url>
-                https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/11.0.29/tomcat-11.0.29.zip
+                https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/11.0.30/tomcat-11.0.30.zip
               </cargo.tomcat11x.url>
               <cargo.tomcat11x.java.home>${cargo.java.home.1_21}</cargo.tomcat11x.java.home>
 

@@ -536,65 +536,65 @@ public class EmbeddedContainerArtifactResolver
 
         List<Dependency> tomcat10xDependencies = new ArrayList<Dependency>();
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-jaspic-api", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-jaspic-api", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-servlet-api", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-servlet-api", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-annotations-api", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-dbcp", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-el-api", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-annotations-api", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-dbcp", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-el-api", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-jsp-api", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-juli", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-api", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jni", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-util", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-jsp-api", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-juli", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-api", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jni", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-util", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-util-scan", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-util-scan", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-catalina", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-coyote", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-catalina", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-coyote", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-websocket-api", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-websocket-api", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-websocket-client-api", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-websocket-client-api", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-websocket", "10.1.62"));
-        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jasper", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-websocket", "10.1.63"));
+        tomcat10xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jasper", "10.1.63"));
         tomcat10xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-jasper-el", "10.1.62"));
+            new Dependency("org.apache.tomcat", "tomcat-jasper-el", "10.1.63"));
         // To get to the actual ECJ version, open the MANIFEST.MF file in Tomcat's lib/ecj-xxx.jar
         tomcat10xDependencies.add(new Dependency("org.eclipse.jdt", "ecj", "3.33.0"));
         this.containerDependencies.put("tomcat10x", tomcat10xDependencies);
 
         List<Dependency> tomcat11xDependencies = new ArrayList<Dependency>();
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-jaspic-api", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-jaspic-api", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-servlet-api", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-servlet-api", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-annotations-api", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-dbcp", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-el-api", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jsp-api", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-juli", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-api", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jni", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-util", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-annotations-api", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-dbcp", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-el-api", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jsp-api", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-juli", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-api", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jni", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-util", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-util-scan", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-util-scan", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-catalina", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-coyote", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-catalina", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-coyote", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-websocket-api", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-websocket-api", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-websocket-client-api", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-websocket-client-api", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-websocket", "11.0.29"));
-        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jasper", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-websocket", "11.0.30"));
+        tomcat11xDependencies.add(new Dependency("org.apache.tomcat", "tomcat-jasper", "11.0.30"));
         tomcat11xDependencies.add(
-            new Dependency("org.apache.tomcat", "tomcat-jasper-el", "11.0.29"));
+            new Dependency("org.apache.tomcat", "tomcat-jasper-el", "11.0.30"));
         // To get to the actual ECJ version, open the MANIFEST.MF file in Tomcat's lib/ecj-xxx.jar
         tomcat11xDependencies.add(new Dependency("org.eclipse.jdt", "ecj", "3.46.100"));
         this.containerDependencies.put("tomcat11x", tomcat11xDependencies);
