@@ -35,8 +35,8 @@ public class ImplementationClassesTest
      */
     private static final String[] IGNORED_FILENAME_PREFIXES = new String[]
     {
-        "apidocs", "checkstyle", "generated-test-sources", "javadoc", "maven-archiver",
-        "maven-status", "site", "surefire", "test-classes"
+        ".surefire-reports-run-in-progress", "apidocs", "checkstyle", "generated-test-sources",
+        "javadoc", "maven-archiver", "maven-status", "site", "surefire", "test-classes"
     };
 
     /**
