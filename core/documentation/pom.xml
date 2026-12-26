@@ -41,11 +41,6 @@
       <scope>provided</scope>
     </dependency>
     <dependency>
-      <groupId>org.bsc.maven</groupId>
-      <artifactId>confluence-reporting-maven-plugin</artifactId>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-xml</artifactId>
       <scope>provided</scope>

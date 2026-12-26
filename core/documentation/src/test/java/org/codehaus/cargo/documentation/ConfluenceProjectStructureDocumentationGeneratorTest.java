@@ -41,7 +41,7 @@ public class ConfluenceProjectStructureDocumentationGeneratorTest
      * Creates the {@link ConfluenceProjectStructureDocumentationGenerator}
      */
     @BeforeEach
-    protected void setUp()
+    protected void setUp() throws Exception
     {
         this.generator = new ConfluenceProjectStructureDocumentationGenerator();
     }

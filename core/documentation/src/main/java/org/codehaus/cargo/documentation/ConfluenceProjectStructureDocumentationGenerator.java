@@ -20,9 +20,12 @@
 package org.codehaus.cargo.documentation;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileReader;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
@@ -71,6 +74,32 @@ public class ConfluenceProjectStructureDocumentationGenerator
     private static final String ASTERISK = "*";
 
     /**
+     * If configured, the Confluence client for updating the Wiki.
+     */
+    private ConfluenceV2Client confluence = null;
+
+    /**
+     * Initialize the Confluence service, if necessary.
+     * @throws Exception If reading the Confluence service credentials fails.
+     */
+    public ConfluenceProjectStructureDocumentationGenerator() throws Exception
+    {
+        String confluenceCredentialsPath = System.getProperty("cargo.confluenceCredentialsPath");
+        if (confluenceCredentialsPath != null && confluenceCredentialsPath.trim().length() > 0)
+        {
+            try (InputStream input = new FileInputStream(confluenceCredentialsPath.trim()))
+            {
+                Properties confluenceCredentials = new Properties();
+                confluenceCredentials.load(input);
+                confluence = new ConfluenceV2Client(
+                    "https://codehaus-cargo.atlassian.net/wiki/", "CARGO",
+                        confluenceCredentials.getProperty("cargo.confluence.username"),
+                            confluenceCredentials.getProperty("cargo.confluence.apiKey"));
+            }
+        }
+    }
+
+    /**
      * Generates the project structure documentation.
      * @return the project structure documentation to write to file.
      * @throws Exception if something unexpected occurs while generating documentation.
@@ -90,6 +119,11 @@ public class ConfluenceProjectStructureDocumentationGenerator
 
         MavenProject baseProject = createProjectFromPom(basePom);
         markup.append(getProjectInfo(baseProject, 1));
+
+        if (confluence != null)
+        {
+            confluence.updateWikiPage("Project Structure", markup.toString());
+        }
 
         return markup.toString();
     }

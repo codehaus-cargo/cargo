@@ -26,6 +26,7 @@ import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -40,19 +41,9 @@ import org.apache.maven.model.Model;
 import org.apache.maven.model.Plugin;
 import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
 import org.apache.maven.project.MavenProject;
-import org.bsc.confluence.ConfluenceService;
-import org.bsc.confluence.ConfluenceServiceFactory;
-import org.bsc.confluence.ConfluenceService.Credentials;
-import org.bsc.confluence.ConfluenceService.Storage;
-import org.bsc.confluence.ConfluenceService.Model.Page;
-import org.bsc.confluence.ConfluenceService.Storage.Representation;
-import org.bsc.mojo.configuration.ScrollVersionsInfo;
-import org.bsc.ssl.SSLCertificateInfo;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
-
-import edu.emory.mathcs.backport.java.util.Collections;
 
 import org.codehaus.cargo.container.ContainerException;
 import org.codehaus.cargo.container.ContainerType;
@@ -250,9 +241,9 @@ public class ConfluenceContainerDocumentationGenerator
         new DefaultConfigurationCapabilityFactory();
 
     /**
-     * If configured, the Confluence service for updating the Wiki.
+     * If configured, the Confluence client for updating the Wiki.
      */
-    private ConfluenceService confluence = null;
+    private ConfluenceV2Client confluence = null;
 
     /**
      * Initialize the Confluence service, if necessary.
@@ -267,12 +258,10 @@ public class ConfluenceContainerDocumentationGenerator
             {
                 Properties confluenceCredentials = new Properties();
                 confluenceCredentials.load(input);
-                Credentials credentials = new Credentials(
-                    confluenceCredentials.getProperty("cargo.confluence.username"),
-                        confluenceCredentials.getProperty("cargo.confluence.apiKey"));
-                confluence = ConfluenceServiceFactory.createInstance(
-                    "https://codehaus-cargo.atlassian.net/wiki/rest/api", credentials,
-                        null, new SSLCertificateInfo(), new ScrollVersionsInfo());
+                confluence = new ConfluenceV2Client(
+                    "https://codehaus-cargo.atlassian.net/wiki/", "CARGO",
+                        confluenceCredentials.getProperty("cargo.confluence.username"),
+                            confluenceCredentials.getProperty("cargo.confluence.apiKey"));
             }
         }
     }
@@ -454,9 +443,8 @@ public class ConfluenceContainerDocumentationGenerator
 
         if (confluence != null)
         {
-            Page page = confluence.getPage(
-                "CARGO", "Containers with DataSource and Resource support").get().get();
-            confluence.storePage(page, Storage.of(output.toString(), Representation.WIKI));
+            confluence.updateWikiPage(
+                "Containers with DataSource and Resource support", output.toString());
         }
 
         return output.toString();
@@ -729,8 +717,7 @@ public class ConfluenceContainerDocumentationGenerator
             String containerName = getContainerName(containerId);
             try
             {
-                Page page = confluence.getPage("CARGO", containerName).get().get();
-                confluence.storePage(page, Storage.of(output.toString(), Representation.WIKI));
+                confluence.updateWikiPage(containerName, output.toString());
             }
             catch (Exception e)
             {
