@@ -210,12 +210,12 @@ public class HttpRequest extends LoggedObject
         {
             if (url.getProtocol().equalsIgnoreCase("https"))
             {
+                connection = (HttpsURLConnection) url.openConnection();
+
                 TrustManager[] trustAll = {new PermissiveTrustManager()};
                 SSLContext sc = SSLContext.getInstance("SSL");
                 sc.init(null, trustAll, new java.security.SecureRandom());
-                HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
-
-                connection = (HttpsURLConnection) url.openConnection();
+                ((HttpsURLConnection) connection).setSSLSocketFactory(sc.getSocketFactory());
 
                 HostnameVerifier verifyAll = new PermissiveHostnameVerifier();
                 ((HttpsURLConnection) connection).setHostnameVerifier(verifyAll);
